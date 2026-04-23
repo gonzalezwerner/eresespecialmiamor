@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Para Geraldine ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="scrolly-container">
+        
+        <!-- ACT 1: The Dark Frost Wipe (FIXED) -->
+        <section class="scene" id="scene1">
+            <div class="bg-img" style="background-image: url('bg1.png');"></div>
+            <!-- Canvas covering the scene for dark frost effect -->
+            <canvas id="frostCanvas"></canvas>
+            
+            <div class="content-wrapper center z-text" id="scene1-content">
+                <h1 class="script-font gold-glow huge-text">Geraldine</h1>
+                <p class="serif-font text-lg italic mt-4 shadow-text bright-text">Eres mi principio, mi medio y mi final.</p>
+                <div class="scroll-down-hint">
+                    <p class="serif-font text-sm bright-text">Limpia la pantalla o desliza para descubrir...</p>
+                    <div class="arrow-down"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ACT 2: Particle Text Assembly -->
+        <section class="scene" id="scene2">
+            <div class="bg-img" style="background-image: url('bg2.png');"></div>
+            <div class="overlay-gradient-heavy"></div>
+            <!-- Canvas for particle text -->
+            <canvas id="particleCanvas"></canvas>
+            <!-- Fallback text hidden, used to read coordinates -->
+            <div id="hidden-text-source" style="display:none;">Siempre contigo</div>
+            <div class="content-wrapper center z-text bottom-text">
+                <p class="serif-font text-lg shadow-text italic delay-fade">En cada amanecer, mi primer pensamiento eres tú.</p>
+            </div>
+        </section>
+
+        <!-- ACT 3: 3D Floating Rose Garden -->
+        <section class="scene" id="scene3">
+            <div class="bg-img" style="background-image: url('bg3.png');"></div>
+            <div class="overlay-gradient"></div>
+            
+            <!-- 3D Parallax Container -->
+            <div id="parallax-container">
+                <!-- Petals will be injected here by JS -->
+            </div>
+
+            <div class="content-wrapper center z-text">
+                <h2 class="script-font gold-glow large-text mb-4">Mi Refugio Favorito</h2>
+                <p class="serif-font text-lg shadow-text">Es caminar a tu lado, tomados de la mano, Geraldine.</p>
+            </div>
+        </section>
+
+        <!-- ACT 4: Pulsing Light Sanctuary -->
+        <section class="scene" id="scene4">
+            <div class="heart-sanctuary">
+                <svg viewBox="0 0 100 100" class="svg-heart" preserveAspectRatio="xMidYMid meet">
+                    <defs>
+                        <filter id="ultra-glow" x="-50%" y="-50%" width="200%" height="200%">
+                            <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur1" />
+                            <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur2" />
+                            <feGaussianBlur in="SourceGraphic" stdDeviation="20" result="blur3" />
+                            <feMerge>
+                                <feMergeNode in="blur3" />
+                                <feMergeNode in="blur2" />
+                                <feMergeNode in="blur1" />
+                                <feMergeNode in="SourceGraphic" />
+                            </feMerge>
+                        </filter>
+                        <linearGradient id="gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#ffdf80" />
+                            <stop offset="50%" stop-color="#d4af37" />
+                            <stop offset="100%" stop-color="#996515" />
+                        </linearGradient>
+                    </defs>
+                    <path d="M50,85 C20,60 10,40 10,25 C10,12 22,5 35,12 C43,16 50,25 50,25 C50,25 57,16 65,12 C78,5 90,12 90,25 C90,40 80,60 50,85 Z" 
+                          fill="url(#gold-grad)" filter="url(#ultra-glow)" />
+                </svg>
+            </div>
+
+            <div class="content-wrapper center z-text mt-heart">
+                <h1 class="script-font gold-glow huge-text mb-4">Un Corazón</h1>
+                <p class="serif-font text-lg shadow-text">Que late exclusivamente para ti.</p>
+            </div>
+            <div class="light-rays"></div>
+        </section>
+
+        <!-- ACT 5: Star-Crossed Lovers (Interactive Constellation) -->
+        <section class="scene" id="scene5">
+            <div class="bg-img" style="background-image: url('bg5.png');"></div>
+            <canvas id="constellationCanvas"></canvas>
+            <div class="content-wrapper center z-text bottom-text">
+                <h2 class="script-font gold-glow large-text delay-fade">Escrito en las estrellas</h2>
+                <p class="serif-font text-lg shadow-text italic delay-fade">Incluso el universo sabe que tú eres para mí.</p>
+            </div>
+        </section>
+
+        <!-- ACT 6: Bioluminescent Ripples -->
+        <section class="scene" id="scene6">
+            <div class="bg-img" style="background-image: url('bg6.png');"></div>
+            <!-- Interactive water ripples canvas -->
+            <canvas id="rippleCanvas"></canvas>
+            <div class="content-wrapper center z-text" style="pointer-events: none;">
+                <p class="script-font gold-glow huge-text mb-4">Paz Eterna</p>
+                <p class="serif-font text-lg shadow-text">Mi amor fluye hacia ti eternamente, llenándote de paz.</p>
+                <p class="serif-font text-sm mt-8 bright-text">Toca el agua...</p>
+            </div>
+        </section>
+
+        <!-- ACT 7: The Infinite Tunnel -->
+        <section class="scene" id="scene7">
+            <div class="bg-img" style="background-image: url('bg7.png');"></div>
+            <!-- Tunnel CSS structure injected via JS -->
+            <div id="tunnel-container"></div>
+            <div class="overlay-gradient-heavy"></div>
+            <div class="content-wrapper center z-text">
+                <p class="serif-font text-lg shadow-text italic delay-fade">Cada paso a tu lado es un viaje hacia la luz.</p>
+                <h2 class="script-font gold-glow large-text mt-4 delay-fade">Nuestro viaje no tiene fin.</h2>
+            </div>
+        </section>
+
+        <!-- ACT 8: Fireworks Finale -->
+        <section class="scene" id="scene8">
+            <div class="bg-img" style="background-image: url('bg8.png');"></div>
+            <div class="overlay-gradient-heavy"></div>
+            <canvas id="fireworksCanvas"></canvas>
+            <div class="content-wrapper center z-text">
+                <p class="serif-font text-lg shadow-text mb-4 italic delay-fade">Geraldine,</p>
+                <h1 class="script-font gold-glow huge-text delay-fade">Te voy a cuidar, te voy a proteger.</h1>
+                <p class="serif-font text-lg shadow-text mt-4 delay-fade">Y nunca, jamás, te dejaré sola.</p>
+                <p class="script-font gold-glow signature mt-8 delay-fade">Te Amo con toda mi alma.</p>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
